@@ -41,6 +41,8 @@ My work powers production systems across digital banking, national e-tolling, pa
 
 ## GitHub Statistics
 
+<div align="center">
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/stats-dark.svg">
   <img src="profile/stats-light.svg" alt="GitHub statistics for Rogers Sangale" height="175">
@@ -55,6 +57,10 @@ My work powers production systems across digital banking, national e-tolling, pa
   <img src="https://streak-stats.demolab.com/?user=SangRJ&hide_border=true&background=ffffff&ring=b45309&fire=b45309&currStreakLabel=b45309&sideLabels=1f2328&dates=59636e&sideNums=1f2328&currStreakNum=b45309" alt="GitHub contribution streak for Rogers Sangale">
 </picture>
 
+</div>
+
 ---
 
-<sub>Always learning. Always building. One of One.</sub>
+<div align="center">
+  <sub>Always learning. Always building. One of One.</sub>
+</div>
