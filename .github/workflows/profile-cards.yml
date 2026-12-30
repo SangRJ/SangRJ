@@ -28,7 +28,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&hide_border=true&bg_color=ffffff&title_color=b45309&text_color=1f2328&icon_color=b45309
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&hide=stars,issues&hide_border=true&bg_color=ffffff&title_color=b45309&text_color=1f2328&icon_color=b45309
           path: profile/stats-light.svg
           token: ${{ github.token }}
           core_version: ""
@@ -38,7 +38,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&hide_border=true&bg_color=0d1117&title_color=f59e0b&text_color=e6edf3&icon_color=f59e0b
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&hide=stars,issues&hide_border=true&bg_color=0d1117&title_color=f59e0b&text_color=e6edf3&icon_color=f59e0b
           path: profile/stats-dark.svg
           token: ${{ github.token }}
           core_version: ""
