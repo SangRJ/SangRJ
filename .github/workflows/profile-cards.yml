@@ -1,0 +1,78 @@
+name: Update profile cards
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  # Regenerate the cards when this workflow changes, on any branch.
+  push:
+    paths:
+      - .github/workflows/profile-cards.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards-${{ github.ref }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # An empty core_version uses the library version locked by the pinned
+      # action instead of downloading the latest one on every run.
+      - name: Generate stats card (light)
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_border=true&bg_color=ffffff&title_color=b45309&text_color=1f2328&icon_color=b45309
+          path: profile/stats-light.svg
+          token: ${{ github.token }}
+          core_version: ""
+          fail_on_error: "true"
+
+      - name: Generate stats card (dark)
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_border=true&bg_color=0d1117&title_color=f59e0b&text_color=e6edf3&icon_color=f59e0b
+          path: profile/stats-dark.svg
+          token: ${{ github.token }}
+          core_version: ""
+          fail_on_error: "true"
+
+      - name: Generate top languages card (light)
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&hide_border=true&bg_color=ffffff&title_color=b45309&text_color=1f2328&icon_color=b45309
+          path: profile/top-langs-light.svg
+          token: ${{ github.token }}
+          core_version: ""
+          fail_on_error: "true"
+
+      - name: Generate top languages card (dark)
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&hide_border=true&bg_color=0d1117&title_color=f59e0b&text_color=e6edf3&icon_color=f59e0b
+          path: profile/top-langs-dark.svg
+          token: ${{ github.token }}
+          core_version: ""
+          fail_on_error: "true"
+
+      - name: Commit updated cards
+        run: |
+          git add profile/*.svg
+          if git diff --cached --quiet; then
+            echo "Cards are already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update profile cards"
+          git pull --rebase
+          git push

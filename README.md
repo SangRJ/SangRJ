@@ -42,12 +42,12 @@ My work powers production systems across digital banking, national e-tolling, pa
 ## GitHub Statistics
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=SangRJ&show_icons=true&hide_border=true&bg_color=0d1117&title_color=f59e0b&text_color=e6edf3&icon_color=f59e0b">
-  <img src="https://github-readme-stats.vercel.app/api?username=SangRJ&show_icons=true&hide_border=true&bg_color=ffffff&title_color=b45309&text_color=1f2328&icon_color=b45309" alt="GitHub statistics for Rogers Sangale" height="175">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/stats-dark.svg">
+  <img src="profile/stats-light.svg" alt="GitHub statistics for Rogers Sangale" height="175">
 </picture>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=SangRJ&layout=compact&hide_border=true&bg_color=0d1117&title_color=f59e0b&text_color=e6edf3">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=SangRJ&layout=compact&hide_border=true&bg_color=ffffff&title_color=b45309&text_color=1f2328" alt="Most used languages for Rogers Sangale" height="175">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/top-langs-dark.svg">
+  <img src="profile/top-langs-light.svg" alt="Most used languages for Rogers Sangale" height="175">
 </picture>
 
 <picture>
